@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package kaya.v1;
+
+option go_package = "github.com/kayaos/kaya/backend/proto/kaya/v1";
+
+service KYCService {
+    rpc IngestIDScan(IngestIDScanRequest) returns (IngestIDScanResponse); 
+    
+    // Called before sale to ensure they're allowed to buy
+    rpc CheckEligibility(CheckEligibilityRequest) returns (CheckEligibilityResponse);
+}
+
+message IngestIDScanRequest {
+    string merchant_id = 1;
+    string terminal_id = 3;
+    string user_id = 4;
+}
+
+enum KYCStatus {
+  KYC_UNSPECIFIED = 0;
+  KYC_PENDING = 1;
+  KYC_VERIFIED = 2;
+  KYC_REJECTED = 3;
+  KYC_REVOKED = 4;
+}
+
+message CheckEligibilityRequest {
+    string merchant_id = 1;
+    string terminal_id = 2;
+    string user_id = 3;
+}
+
+message CheckEligibilityResponse {
+    bool eligible = 1;
+}
+
+message IngestIDScanResponse {
+    bool success = 1;
+}
+
+message KYCVerification {
+    string id = 1;
+    KYCStatus status = 2;
+    string created_at = 3;
+    string updated_at = 4;
+}

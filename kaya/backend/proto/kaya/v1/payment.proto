@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package kaya.v1;
+
+option go_package = "github.com/kayaos/kaya/backend/proto/kaya/v1";
+
+service PaymentService {
+    rpc CreatePayment(CreatePaymentRequest) returns (CreatePaymentResponse);
+    rpc GetPayment(GetPaymentRequest) returns (GetPaymentResponse);
+}
+
+enum FiatCurrencyCode {
+    USD = 0;
+}
+
+message Amount {
+    int64 amount_cents = 1;
+    FiatCurrencyCode currency = 2;
+}
+
+message CreatePaymentRequest {
+    string merchant_id = 1;
+    Amount amount = 2;  
+    string terminal_id = 3;
+    string pos_tx_id = 4;
+    Receiver receiver = 5;
+    Sender sender = 6;
+}
+
+message CreatePaymentResponse {
+    Payment payment = 1;
+    string qr_payload = 2;
+}
+
+message Payment {
+    string id = 1;
+    Receiver receiver = 2;
+    Sender sender = 3;
+    PaymentStatus status = 4;
+    Amount amount = 5;
+    string created_at = 6;
+    string updated_at = 7;
+}
+
+enum PaymentStatus {
+    PENDING = 0;
+    COMPLETED = 1;
+    FAILED = 2;
+}
+
+message Receiver {
+    string id = 1;
+    string name = 2;
+    string email = 3;
+    string phone = 4;
+    string address = 5;
+}
+
+message Sender {
+    string id = 1;
+    string name = 2;
+    string email = 3;
+}
+
+message GetPaymentRequest {
+    string merchant_id = 1;
+    string terminal_id = 2;
+    string pos_tx_id = 3;
+}
+
+message GetPaymentResponse {
+    Payment payment = 1;
+}
