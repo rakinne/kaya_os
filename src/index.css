@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* KayaOS Console Design Language (K-CDL) */
+    /* Base backgrounds */
+    --background: 216 33% 2.4%;           /* #050608 - main app background */
+    --surface: 216 27% 6.3%;              /* #0B1015 - card background */
+    --surface-alt: 216 28% 9.4%;          /* #111827 - sidebar/headers */
+    
+    /* Borders */
+    --border-subtle: 210 17% 13.5%;       /* #1F2933 */
+    --border-strong: 216 17% 25.5%;       /* #374151 */
+    --border: 210 17% 13.5%;
+    
+    /* Text */
+    --foreground: 210 17% 98%;            /* #F9FAFB - primary text */
+    --text-secondary: 214 14% 83.5%;      /* #D1D5DB */
+    --text-muted: 214 10% 66.3%;          /* #9CA3AF */
+    --text-invert: 216 50% 7.3%;          /* #020617 - text on bright accents */
+    
+    /* Accent - Kaya green */
+    --accent: 142 71% 45.3%;              /* #22C55E */
+    --accent-soft: 142 71% 18.8%;         /* #14532D */
+    --accent-foreground: 216 50% 7.3%;    /* text on accent */
+    
+    /* Primary (using Kaya green) */
+    --primary: 142 71% 45.3%;
+    --primary-foreground: 216 50% 7.3%;
+    
+    /* Secondary surfaces */
+    --secondary: 216 27% 6.3%;
+    --secondary-foreground: 210 17% 98%;
+    
+    /* Muted */
+    --muted: 216 28% 9.4%;
+    --muted-foreground: 214 10% 66.3%;
+    
+    /* Semantic colors */
+    --warning: 48 96% 53.1%;              /* #EAB308 */
+    --danger: 0 72% 51%;                  /* #EF4444 */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 17% 98%;
+    --success: 142 69% 45.1%;             /* #16A34A */
+    --info: 199 89% 61%;                  /* #38BDF8 */
+    
+    /* Input specific */
+    --input-bg: 216 50% 7.3%;             /* #020617 */
+    --input-border: 210 17% 13.5%;
+    --input-border-focus: 142 71% 45.3%;
+    --input: 216 50% 7.3%;
+    --ring: 142 71% 45.3%;
+    
+    /* Tag/badge */
+    --tag-bg: 216 28% 9.4%;
+    --tag-text: 220 9% 90%;               /* #E5E7EB */
+    
+    /* Card variants */
+    --card: 216 27% 6.3%;
+    --card-foreground: 210 17% 98%;
+    
+    --popover: 216 27% 6.3%;
+    --popover-foreground: 210 17% 98%;
+    
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
